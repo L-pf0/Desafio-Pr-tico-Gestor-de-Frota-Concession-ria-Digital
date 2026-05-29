@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🏭 Concessionária Digital</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ===== CABEÇALHO ===== -->
+    <header>
+        <h1>🏭 Concessionária Digital</h1>
+        <p class="subtitulo">Sistema de Gestão de Frota Industrial</p>
+    </header>
+
+    <!-- ===== FORMULÁRIO DE FABRICAÇÃO ===== -->
+    <main>
+        <section class="formulario">
+            <h2>🔧 Linha de Montagem</h2>
+
+            <!-- Campo Marca — usa onkeyup para atualizar o preview em tempo real -->
+            <div class="campo">
+                <label for="marca">Marca:</label>
+                <input type="text" id="marca" placeholder="Ex: Toyota" onkeyup="atualizarPreview()" />
+            </div>
+
+            <!-- Campo Modelo -->
+            <div class="campo">
+                <label for="modelo">Modelo:</label>
+                <input type="text" id="modelo" placeholder="Ex: Corolla" />
+            </div>
+
+            <!-- Campo Ano -->
+            <div class="campo">
+                <label for="ano">Ano:</label>
+                <input type="number" id="ano" placeholder="Ex: 2024" min="1900" max="2100" />
+            </div>
+
+            <!-- Preview — atualizado pelo evento onkeyup do campo Marca -->
+            <div class="preview">
+                <span>🔍 Preview: </span>
+                <span id="textoPreview">Digite a marca para visualizar...</span>
+            </div>
+
+            <!-- Botão principal — dispara a função fabricarCarro() -->
+            <button onclick="fabricarCarro()">🚗 Fabricar Carro</button>
+        </section>
+
+        <!-- ===== PÁTIO DE CARROS ===== -->
+        <section class="patio-area">
+            <h2>🅿️ Pátio da Concessionária</h2>
+            <p class="instrucao">Clique em um carro para ouvir a buzina!</p>
+
+            <!-- Os carros fabricados aparecem aqui -->
+            <div id="patio"></div>
+        </section>
+    </main>
+
+    <!-- Carrega o JavaScript externo -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

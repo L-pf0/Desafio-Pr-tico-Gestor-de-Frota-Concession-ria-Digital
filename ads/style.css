@@ -1,0 +1,256 @@
+/* ==========================================
+   CONCESSIONÁRIA DIGITAL — style.css
+   Tema: Industrial / Oficina Mecânica
+   ========================================== */
+
+/* Importa fonte do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Share+Tech+Mono&display=swap');
+
+/* === RESET E BASE === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #1a1a2e;
+    background-image:
+        repeating-linear-gradient(0deg,
+            transparent,
+            transparent 39px,
+            rgba(255, 255, 255, 0.03) 39px,
+            rgba(255, 255, 255, 0.03) 40px),
+        repeating-linear-gradient(90deg,
+            transparent,
+            transparent 39px,
+            rgba(255, 255, 255, 0.03) 39px,
+            rgba(255, 255, 255, 0.03) 40px);
+    color: #e0e0e0;
+    font-family: 'Share Tech Mono', monospace;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* === CABEÇALHO === */
+header {
+    text-align: center;
+    padding: 30px 20px;
+    border-bottom: 2px solid #f0a500;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.2rem;
+    color: #f0a500;
+    text-shadow: 0 0 15px rgba(240, 165, 0, 0.5);
+    letter-spacing: 2px;
+}
+
+.subtitulo {
+    color: #aaa;
+    margin-top: 8px;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* === LAYOUT PRINCIPAL === */
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* === FORMULÁRIO === */
+.formulario {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid #f0a500;
+    border-radius: 8px;
+    padding: 25px;
+}
+
+.formulario h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: #f0a500;
+    font-size: 1rem;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+/* === CAMPOS DO FORMULÁRIO === */
+.campo {
+    margin-bottom: 15px;
+}
+
+.campo label {
+    display: block;
+    color: #aaa;
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.campo input {
+    width: 100%;
+    padding: 10px 14px;
+    background: #0f0f1a;
+    border: 1px solid #444;
+    border-radius: 5px;
+    color: #fff;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.campo input:focus {
+    outline: none;
+    border-color: #f0a500;
+    box-shadow: 0 0 8px rgba(240, 165, 0, 0.3);
+}
+
+/* === PREVIEW === */
+.preview {
+    background: #0f0f1a;
+    border-left: 4px solid #f0a500;
+    padding: 10px 15px;
+    margin: 15px 0;
+    border-radius: 0 5px 5px 0;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.preview span:last-child {
+    color: #f0a500;
+    font-weight: bold;
+}
+
+/* === BOTÃO PRINCIPAL === */
+button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: #f0a500;
+    color: #1a1a2e;
+    border: none;
+    border-radius: 5px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: background 0.2s, transform 0.1s;
+}
+
+button:hover {
+    background: #ffb830;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* === ÁREA DO PÁTIO === */
+.patio-area {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 25px;
+}
+
+.patio-area h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: #f0a500;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+}
+
+.instrucao {
+    color: #666;
+    font-size: 0.8rem;
+    margin-bottom: 20px;
+}
+
+/* === PÁTIO (container dos carros) === */
+#patio {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* === CARTÃO DE CADA CARRO === */
+.carro-card {
+    background: #0f0f1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 18px;
+    width: 180px;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+
+    /* Animação de entrada */
+    animation: entrar 0.4s ease;
+}
+
+/* Animação keyframe */
+@keyframes entrar {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hover — desafio extra (onmouseover feito via JS também) */
+.carro-card:hover {
+    border-color: #f0a500;
+    transform: translateY(-5px);
+}
+
+.carro-card .icone {
+    font-size: 2.5rem;
+    display: block;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.carro-card .info-marca {
+    color: #f0a500;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.carro-card .info-modelo {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: bold;
+    margin: 4px 0;
+}
+
+.carro-card .info-ano {
+    color: #888;
+    font-size: 0.8rem;
+}
+
+.carro-card .dica {
+    margin-top: 10px;
+    font-size: 0.7rem;
+    color: #555;
+    text-align: center;
+}
+
+/* Estado hover do desafio extra (classe adicionada via JS) */
+.carro-card.inspecao {
+    background: #1a2e1a;
+    border-color: #4caf50;
+}
